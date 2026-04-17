@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Form Three Mathematics: Relations | Interactive Lesson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #eef2f5 100%);
+            color: #1e2a3e;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(135deg, #0b2b40 0%, #1c4e6f 100%);
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: #ffb347;
+            color: #1e2a3e;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* content grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        /* cards styling */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            font-size: 1.7rem;
+            border-left: 6px solid #1c6e8f;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #0f3b4f;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin: 1rem 0 0.5rem;
+            color: #2c5a72;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .definition-box {
+            background: #eef4ff;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            border-left: 5px solid #2c7da0;
+        }
+
+        .relation-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .type-tag {
+            background: #e9ecef;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .example {
+            background: #fef7e0;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 1rem;
+            border: 1px solid #ffe0a3;
+        }
+
+        /* interactive relation builder */
+        .builder-panel {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            min-width: 60px;
+        }
+
+        select, input {
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.9rem;
+            font-family: monospace;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        button {
+            background: #1c6e8f;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        button:hover {
+            background: #0f4b62;
+            transform: scale(0.97);
+        }
+
+        .relation-set {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            border: 1px dashed #2c7da0;
+            font-family: 'Courier New', monospace;
+            word-break: break-word;
+        }
+
+        .matrix-representation {
+            background: #1e2a3a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            overflow-x: auto;
+            margin-top: 0.8rem;
+        }
+
+        .arrow-diagram {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #cbd5e1;
+            margin-top: 1rem;
+        }
+
+        .flex-arrows {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .set-box {
+            background: #eef2fa;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .arrow-symbol {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1c6e8f;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #e2e8f0;
+        }
+
+        footer {
+            background: #e2e8f0;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 800px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📐 RELATIONS</h1>
+        <p>Form Three Mathematics | Connecting sets, ordered pairs, and real-world relationships</p>
+        <div class="topic-badge">✨ Core Topic: Relations & Functions Foundation ✨</div>
+    </div>
+
+    <div class="content-grid">
+        <!-- LEFT COLUMN: Theory & Examples -->
+        <div class="left-column">
+            <div class="card">
+                <h2>📖 What is a Relation?</h2>
+                <div class="definition-box">
+                    <strong>Definition:</strong> A <strong>relation</strong> from set A to set B is a subset of the Cartesian product A × B.  
+                    It describes a connection between elements of two sets (or the same set) using ordered pairs (a, b).
+                </div>
+                <p>In simple words, a relation pairs up elements from one set with elements from another (or itself). For example:</p>
+                <div class="example">
+                    📌 If A = {1, 2, 3} and B = {x, y}, then <br>
+                    R = {(1, x), (2, x), (3, y)} is a relation from A to B.
+                </div>
+                <h3>🔢 Types of Relations (on a set)</h3>
+                <div class="relation-types">
+                    <span class="type-tag">🔁 Reflexive</span>
+                    <span class="type-tag">🔄 Symmetric</span>
+                    <span class="type-tag">⚖️ Transitive</span>
+                    <span class="type-tag">⚡ Antisymmetric</span>
+                    <span class="type-tag">🏆 Equivalence</span>
+                    <span class="type-tag">📈 Partial Order</span>
+                </div>
+                <p><strong>Quick Examples:</strong></p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li><strong>Reflexive:</strong> For all a in A, (a,a) ∈ R. (e.g., "is equal to")</li>
+                    <li><strong>Symmetric:</strong> If (a,b) ∈ R then (b,a) ∈ R. (e.g., "is sibling of")</li>
+                    <li><strong>Transitive:</strong> If (a,b) & (b,c) ∈ R then (a,c) ∈ R. (e.g., "is ancestor of")</li>
+                </ul>
+                <div class="example">
+                    💡 <strong>Representation:</strong> Relations can be shown using <strong>ordered pairs, arrow diagrams, tables, matrices, or graphs</strong>.
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Arrow Diagram & Matrix</h2>
+                <p>Let A = {1, 2, 3} , B = {a, b, c}. Relation R = {(1,a), (2,b), (2,c), (3,a)}</p>
+                <div class="arrow-diagram">
+                    <div class="flex-arrows">
+                        <div class="set-box">
+                            <strong>Set A</strong><br>
+                            1 • &nbsp;&nbsp; 2 • &nbsp;&nbsp; 3 •
+                        </div>
+                        <div class="arrow-symbol"> ➡️ </div>
+                        <div class="set-box">
+                            <strong>Set B</strong><br>
+                            a • &nbsp;&nbsp; b • &nbsp;&nbsp; c •
+                        </div>
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.8rem;">Arrows: 1→a, 2→b, 2→c, 3→a</p>
+                </div>
+                <div class="matrix-representation">
+                    <strong>📋 Relation Matrix (Rows = A, Columns = B) </strong><br>
+                    ⎡ 1  0  0 ⎤ &nbsp; (1→a)<br>
+                    ⎢ 0  1  1 ⎥ &nbsp; (2→b, 2→c)<br>
+                    ⎣ 1  0  0 ⎦ &nbsp; (3→a)<br>
+                    <span style="font-size: 0.7rem;">1 = relation exists, 0 = no relation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: INTERACTIVE RELATION BUILDER -->
+        <div class="right-column">
+            <div class="card">
+                <h2>🧪 Interactive Relation Lab</h2>
+                <p>Choose two sets and define your own relation! Explore ordered pairs, arrow view, and matrix.</p>
+
+                <div class="builder-panel">
+                    <div class="input-group">
+                        <label>Set A:</label>
+                        <input type="text" id="setAInput" value="{1,2,3}" placeholder="e.g., {1,2,3} or {a,b}">
+                    </div>
+                    <div class="input-group">
+                        <label>Set B:</label>
+                        <input type="text" id="setBInput" value="{x,y,z}" placeholder="e.g., {x,y}">
+                    </div>
+                    <div class="input-group">
+                        <label>Relation R:</label>
+                        <input type="text" id="relationInput" value="{(1,x),(2,y),(3,z),(2,x)}" placeholder="{(1,x),(2,y)}">
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button id="updateRelationBtn">🔄 Update Relation</button>
+                        <button id="resetExampleBtn">📘 Load Example</button>
+                    </div>
+                </div>
+
+                <div id="relationStatus" class="definition-box" style="background:#e9f5e9;">
+                    ⚡ Current relation representation will appear below
+                </div>
+
+                <h3>📌 Ordered Pairs</h3>
+                <div id="orderedPairsDisplay" class="relation-set">
+                    { (1,x), (2,y), (3,z), (2,x) }
+                </div>
+
+                <h3>🏹 Arrow Diagram</h3>
+                <div id="arrowDiagramDisplay" class="arrow-diagram">
+                    Loading diagram...
+                </div>
+
+                <h3>📐 Matrix (Rows = A, Cols = B)</h3>
+                <div id="matrixDisplay" class="matrix-representation">
+                    Matrix preview
+                </div>
+
+                <hr>
+                <h3>🔍 Check Relation Properties (on same set)</h3>
+                <p><em>Note: For property check, if A = B, the relation can be tested for reflexivity, symmetry, transitivity.</em></p>
+                <button id="checkPropertiesBtn">🧠 Check Reflexive / Symmetric / Transitive</button>
+                <div id="propertyOutput" style="margin-top: 1rem; background: #f1f5f9; border-radius: 1rem; padding: 0.8rem; font-size: 0.9rem;">
+                    ✨ Click button to analyze properties (requires A = B for meaningful check).
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Domain, Range & Inverse</h2>
+                <div id="domainRangeInfo" class="definition-box">
+                    <strong>Domain:</strong> Set of all first elements. <br>
+                    <strong>Range:</strong> Set of all second elements. <br>
+                    <strong>Inverse Relation:</strong> R⁻¹ = {(b,a) | (a,b) ∈ R}
+                </div>
+                <div id="inverseDisplay" class="example">
+                    Inverse: will be updated
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        🧮 Form Three Mathematics – Understanding Relations | Build your own relation and see visual mapping, matrix & properties.
+    </footer>
+</div>
+
+<script>
+    // Helper: parse set from string like "{1,2,3}" or "{a,b,c}" -> array of strings/numbers
+    function parseSet(str) {
+        try {
+            let cleaned = str.trim();
+            if (cleaned.startsWith('{') && cleaned.endsWith('}')) {
+                cleaned = cleaned.slice(1, -1);
+            }
+            if (cleaned.trim() === "") return [];
+            let items = cleaned.split(',').map(item => item.trim());
+            // preserve numeric if possible, but keep as string for equality (mixed types)
+            return items.map(item => {
+                if (!isNaN(item) && item !== '') {
+                    let num = Number(item);
+                    if (!isNaN(num) && item !== '') return num;
+                }
+                return item;
+            });
+        } catch(e) {
+            return [];
+        }
+    }
+
+    // parse relation: "{(1,x),(2,y)}" -> array of pairs [{first, second}]
+    function parseRelation(relationStr, setA, setB) {
+        let cleaned = relationStr.trim();
+        if (!cleaned.startsWith('{') || !cleaned.endsWith('}')) {
+            return [];
+        }
+        let inner = cleaned.slice(1, -1).trim();
+        if (inner === "") return [];
+        // split by "),(" but careful about nested? not needed.
+        let pairTokens = [];
+        let depth = 0;
+        let current = '';
+        for (let ch of inner) {
+            if (ch === '(') depth++;
+            else if (ch === ')') depth--;
+            if (ch === ',' && depth === 0) {
+                pairTokens.push(current);
+                current = '';
+            } else {
+                current += ch;
+            }
+        }
+        if (current) pairTokens.push(current);
+        
+        let pairs = [];
+        for (let token of pairTokens) {
+            let match = token.match(/\((.+),(.+)\)/);
+            if (match) {
+                let firstRaw = match[1].trim();
+                let secondRaw = match[2].trim();
+                let firstVal = parseValue(firstRaw);
+                let secondVal = parseValue(secondRaw);
+                pairs.push({ first: firstVal, second: secondVal });
+            }
+        }
+        // optional: filter only if first in setA and second in setB (but we keep anyway)
+        return pairs;
+    }
+
+    function parseValue(raw) {
+        if (!isNaN(raw) && raw !== '') {
+            let num = Number(raw);
+            if (!isNaN(num)) return num;
+        }
+        return raw;
+    }
+
+    let currentSetA = [];
+    let currentSetB = [];
+    let currentRelationPairs = [];
+
+    function updateDisplay() {
+        // ordered pairs display
+        let pairStr = currentRelationPairs.map(p => `(${p.first}, ${p.second})`).join(', ');
+        let orderedHtml = pairStr ? `{ ${pairStr} }` : '∅ (empty relation)';
+        document.getElementById('orderedPairsDisplay').innerHTML = orderedHtml;
+        
+        // Arrow diagram generation
+        buildArrowDiagram();
+        
+        // Build matrix
+        buildMatrix();
+        
+        // Domain, Range, Inverse
+        let domainSet = new Set();
+        let rangeSet = new Set();
+        currentRelationPairs.forEach(p => {
+            domainSet.add(p.first);
+            rangeSet.add(p.second);
+        });
+        let domainStr = domainSet.size ? Array.from(domainSet).join(', ') : '∅';
+        let rangeStr = rangeSet.size ? Array.from(rangeSet).join(', ') : '∅';
+        document.getElementById('domainRangeInfo').innerHTML = `<strong>Domain:</strong> { ${domainStr} }<br>
+        <strong>Range:</strong> { ${rangeStr} }<br>
+        <strong>Inverse Relation:</strong> swap ordered pairs.`;
+        
+        let inversePairs = currentRelationPairs.map(p => ({ first: p.second, second: p.first }));
+        let invStr = inversePairs.map(p => `(${p.first}, ${p.second})`).join(', ');
+        document.getElementById('inverseDisplay').innerHTML = `R⁻¹ = { ${invStr || '∅'} }`;
+        
+        document.getElementById('relationStatus').innerHTML = `✅ Relation loaded with ${currentRelationPairs.length} ordered pair(s).`;
+    }
+
+    function buildMatrix() {
+        if (!currentSetA.length || !currentSetB.length) {
+            document.getElementById('matrixDisplay').innerHTML = '⚠️ Need non-empty sets A and B to show matrix.';
+            return;
+        }
+        // create mapping index
+        let aIndex = new Map();
+        currentSetA.forEach((val, idx) => aIndex.set(val, idx));
+        let bIndex = new Map();
+        currentSetB.forEach((val, idx) => bIndex.set(val, idx));
+        
+        let rows = currentSetA.length;
+        let cols = currentSetB.length;
+        let matrix = Array(rows).fill().map(() => Array(cols).fill(0));
+        currentRelationPairs.forEach(p => {
+            if (aIndex.has(p.first) && bIndex.has(p.second)) {
+                let i = aIndex.get(p.first);
+                let j = bIndex.get(p.second);
+                matrix[i][j] = 1;
+            }
+        });
+        // build HTML table-like matrix representation
+        let html = '<div style="overflow-x:auto;"><table style="border-collapse: collapse; width: 100%; color: inherit;">';
+        html += '<tr><th style="padding:6px; border-bottom:1px solid #4a6a7f;">A\\B</th>';
+        for (let b of currentSetB) {
+            html += `<th style="padding:6px; border-bottom:1px solid #4a6a7f;">${b}</th>`;
+        }
+        html += '</tr>';
+        for (let i = 0; i < currentSetA.length; i++) {
+            html += `<tr><td style="padding:6px; font-weight:bold; border-right:1px solid #4a6a7f;">${currentSetA[i]}</td>`;
+            for (let j = 0; j < currentSetB.length; j++) {
+                html += `<td style="padding:6px; text-align:center;">${matrix[i][j]}</td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</table></div>';
+        document.getElementById('matrixDisplay').innerHTML = html;
+    }
+
+    function buildArrowDiagram() {
+        let container = document.getElementById('arrowDiagramDisplay');
+        if (!currentSetA.length || !currentSetB.length) {
+            container.innerHTML = '<div class="flex-arrows">⚠️ Provide both sets to see arrow diagram.</div>';
+            return;
+        }
+        // create mapping of outgoing arrows per element of A
+        let arrowsMap = new Map();
+        currentSetA.forEach(a => arrowsMap.set(a, []));
+        currentRelationPairs.forEach(p => {
+            if (arrowsMap.has(p.first)) {
+                arrowsMap.get(p.first).push(p.second);
+            } else {
+                // if first not in A maybe? but we can still show
+                if(!arrowsMap.has(p.first)) arrowsMap.set(p.first, [p.second]);
+            }
+        });
+        
+        let aItems = currentSetA.slice();
+        let bItems = currentSetB.slice();
+        // generate diagram
+        let html = `<div class="flex-arrows">
+            <div class="set-box"><strong>Set A</strong><br> ${aItems.map(el => `${el} •`).join('<br>')}</div>
+            <div class="arrow-symbol"> ➡️ </div>
+            <div class="set-box"><strong>Set B</strong><br> ${bItems.map(el => `${el} •`).join('<br>')}</div>
+        </div>`;
+        html += `<div style="margin-top:12px; font-size:0.8rem; background:#f8f9fa; border-radius:12px; padding:6px;"><strong>Arrows:</strong> `;
+        let arrowDescriptions = [];
+        for (let [aVal, targets] of arrowsMap.entries()) {
+            if(targets.length) {
+                targets.forEach(t => arrowDescriptions.push(`${aVal} → ${t}`));
+            }
+        }
+        html += arrowDescriptions.length ? arrowDescriptions.join(' , ') : 'No arrows';
+        html += `</div>`;
+        container.innerHTML = html;
+    }
+    
+    function loadFromInputs() {
+        let setAStr = document.getElementById('setAInput').value;
+        let setBStr = document.getElementById('setBInput').value;
+        let relStr = document.getElementById('relationInput').value;
+        currentSetA = parseSet(setAStr);
+        currentSetB = parseSet(setBStr);
+        currentRelationPairs = parseRelation(relStr, currentSetA, currentSetB);
+        // optional: keep only pairs where first in setA and second in setB for clarity
+        currentRelationPairs = currentRelationPairs.filter(p => 
+            currentSetA.includes(p.first) && currentSetB.includes(p.second)
+        );
+        updateDisplay();
+    }
+    
+    function loadExample() {
+        document.getElementById('setAInput').value = '{1,2,3}';
+        document.getElementById('setBInput').value = '{x,y,z}';
+        document.getElementById('relationInput').value = '{(1,x),(2,y),(3,z),(2,x)}';
+        loadFromInputs();
+    }
+    
+    function checkProperties() {
+        // Check if sets A and B are identical (for relation on same set)
+        if (currentSetA.length !== currentSetB.length || !currentSetA.every(v => currentSetB.includes(v)) || !currentSetB.every(v => currentSetA.includes(v))) {
+            document.getElementById('propertyOutput').innerHTML = '⚠️ Property analysis requires that Set A and Set B are equal (same elements) for a relation on a single set. Please set A = B.';
+            return;
+        }
+        let set = currentSetA;
+        let pairs = currentRelationPairs;
+        // Reflexive: for every a in set, (a,a) exists
+        let reflexive = true;
+        for (let a of set) {
+            let found = pairs.some(p => p.first === a && p.second === a);
+            if (!found) { reflexive = false; break; }
+        }
+        // Symmetric: if (a,b) in R then (b,a) in R
+        let symmetric = true;
+        for (let p of pairs) {
+            let foundReverse = pairs.some(q => q.first === p.second && q.second === p.first);
+            if (!foundReverse) { symmetric = false; break; }
+        }
+        // Transitive: if (a,b) and (b,c) then (a,c)
+        let transitive = true;
+        for (let p1 of pairs) {
+            for (let p2 of pairs) {
+                if (p1.second === p2.first) {
+                    let a = p1.first;
+                    let c = p2.second;
+                    let hasDirect = pairs.some(p3 => p3.first === a && p3.second === c);
+                    if (!hasDirect) {
+                        transitive = false;
+                        break;
+                    }
+                }
+            }
+            if (!transitive) break;
+        }
+        let resultMsg = `📐 Property Check (on set {${set.join(', ')}}):<br>`;
+        resultMsg += `🔁 Reflexive: ${reflexive ? '✅ YES' : '❌ NO'}<br>`;
+        resultMsg += `🔄 Symmetric: ${symmetric ? '✅ YES' : '❌ NO'}<br>`;
+        resultMsg += `⚖️ Transitive: ${transitive ? '✅ YES' : '❌ NO'}<br>`;
+        if(reflexive && symmetric && transitive) resultMsg += `🎉 This relation is an EQUIVALENCE RELATION!`;
+        else if(reflexive && transitive && !symmetric) resultMsg += `📈 It could be a partial order if antisymmetric (check manually).`;
+        document.getElementById('propertyOutput').innerHTML = resultMsg;
+    }
+    
+    document.getElementById('updateRelationBtn').addEventListener('click', loadFromInputs);
+    document.getElementById('resetExampleBtn').addEventListener('click', loadExample);
+    document.getElementById('checkPropertiesBtn').addEventListener('click', checkProperties);
+    
+    // initial load
+    loadExample();
+</script>
+</body>
+</html>
